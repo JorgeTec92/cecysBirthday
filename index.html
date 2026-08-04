@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Cumpleaños Interactiva</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Checkbox oculto que detecta el clic -->
+    <input type="checkbox" id="abrir-tarjeta">
+
+    <!-- El "label" envuelve la tarjeta para que todo elemento dentro reaccione al clic y active el checkbox -->
+    <label for="abrir-tarjeta" class="tarjeta-contenedor">
+
+        <!-- Portada de la tarjeta -->
+        <div class="portada">
+            <h1>¡Tengo una sorpresa!</h1>
+            <div class="icono-grande">🎁</div>
+            <div class="click-instruccion">Toca para abrir ✨</div>
+        </div>
+
+        <!-- Interior de la tarjeta -->
+        <div class="interior">
+            <!-- Estos son los nuevos brillos mágicos -->
+            <div class="brillo b1">✨</div>
+            <div class="brillo b2">⭐</div>
+            <div class="brillo b3">✨</div>
+            <div class="brillo b4">⭐</div>
+
+            <!-- El marco con la foto o avatar -->
+            <div class="avatar-contenedor">
+                <!-- Reemplaza este URL por el link de su foto real si lo deseas -->
+                <img src="image/avatar-2.jpg" alt="Avatar Femenino">
+            </div>
+
+            <h2>¡Feliz Cumpleaños!</h2>
+            <div style="font-size: 3rem; margin-bottom: 10px;">🎂🎉</div>
+            <p>Que este nuevo año de vida te traiga un montón de alegrías, salud y éxito.</p>
+            <p>¡Disfruta mucho tu día, <span class="nombre">Cecy</span>!</p>
+
+            <!-- Botón elegante para abrir la sorpresa -->
+            <button id="btn-sorpresa" class="boton-magico">Ver sorpresa secreta ✨</button>
+        </div>
+
+    </label>
+
+    <!-- Capa de confeti (Activada por CSS hermano '~' al marcar el checkbox) -->
+    <div class="contenedor-confeti">
+        <div class="confeti"></div>
+        <div class="confeti"></div>
+        <div class="confeti"></div>
+        <div class="confeti"></div>
+        <div class="confeti"></div>
+        <div class="confeti"></div>
+        <div class="confeti"></div>
+        <div class="confeti"></div>
+        <div class="confeti"></div>
+        <div class="confeti"></div>
+    </div>
+
+    <!-- Capa de globos flotantes -->
+    <div class="contenedor-globos">
+        <div class="globo">🎈</div>
+        <div class="globo">🎈</div>
+        <div class="globo">🎈</div>
+        <div class="globo">🎈</div>
+        <div class="globo">🎈</div>
+        <div class="globo">🎈</div>
+        <div class="globo">🎈</div>
+    </div>
+
+
+    <!-- Iconos personalizados flotando en el fondo de la pantalla -->
+    <div class="icono-personalidad gym-icono">💪🏋️‍♀️</div>
+    <div class="icono-personalidad uñas-icono">💅✨</div>
+    <div class="icono-personalidad box-icono">🥊🥊</div>
+    <div class="icono-personalidad belleza-icono">💄💋</div>
+
+    <!-- Reproductor de audio oculto -->
+    <audio id="musica-cumple" src="musica.mp3" loop></audio>
+
+    <!-- VENTANA MODAL OCULTA (Colócala al final del HTML, justo antes de cerrar </body) -->
+    <div id="modal-sorpresa" class="modal-fondo">
+        <div class="modal-contenido">
+            <span id="btn-cerrar-modal" class="cerrar-modal">&times;</span>
+            <h3>💝 Mi Mensaje Secreto para Ti</h3>
+            <p>¡P.D.: Eres la combinación de Fosforo, Erbio, Hierro, Carbono y Tantalio osea P Er Fe C Ta. 🎁✨</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

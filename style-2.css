@@ -1,0 +1,390 @@
+ /* Configuración general del fondo */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Arial', sans-serif;
+            font-family: 'Montserrat', sans-serif;
+            /* ← Nueva fuente base */
+            perspective: 1000px;
+            /* Necesario para el efecto 3D */
+            overflow: hidden;
+            /* Evita barras de desplazamiento por el confeti */
+        }
+
+        /* Truco del Checkbox invisible para controlar el clic */
+        #abrir-tarjeta {
+            display: none;
+        }
+
+        /* Contenedor principal de la tarjeta */
+        .tarjeta-contenedor {
+            width: 350px;
+            height: 450px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 3.5s ease;
+            /*Velocidad para la tarjeta*/
+            cursor: pointer;
+        }
+
+        /* Estilo base para las caras de la tarjeta */
+        .portada,
+        .interior {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* --- PARTE INTERIOR (Fijo al fondo) --- */
+        .interior {
+            background-color: #fffdf9;
+            border: 5px solid #ffe5ec;
+            z-index: 1;
+        }
+
+        .interior h2 {
+            color: #ff4d6d;
+            margin-bottom: 15px;
+            font-family: 'Comfortaa', sans-serif;
+            /* ← Nueva fuente para títulos */
+            font-weight: 700;
+        }
+
+        .interior p {
+            color: #4f5d75;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        .nombre {
+            color: #ff758f;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* --- PORTADA (La que se mueve) --- */
+        .portada {
+            background-color: #ffb3c6;
+            border: 5px solid #ff758f;
+            z-index: 2;
+            transform-origin: left;
+            /* Eje de rotación a la izquierda */
+            transition: transform 3.8s ease-in-out
+                /*cubic-bezier(0.175, 0.885, 0.32, 1.275); /*Velocidad a la hora de abrir tarjeta*/
+                /*backface-visibility: hidden; Oculta la parte trasera al girar */
+        }
+
+        .portada h1 {
+            color: white;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-family: 'Comfortaa', sans-serif;
+            /* ← Nueva fuente para títulos */
+            font-weight: 700;
+        }
+
+        .click-instruccion {
+            background-color: white;
+            color: #ff4d6d;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Emojis grandes animados */
+        .icono-grande {
+            font-size: 4.5rem;
+            margin: 20px 0;
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        /* --- EFECTO DE APERTURA AL HACER CLIC --- */
+        /* Cuando el checkbox está marcado, la portada rota 140 grados hacia la izquierda */
+        #abrir-tarjeta:checked+.tarjeta-contenedor .portada {
+            transform: rotateY(-130deg);
+        }
+
+        /* --- SISTEMA DE BRILLOS DESTELLANTES --- */
+        .brillo {
+            position: absolute;
+            font-size: 1.2rem;
+            pointer-events: none;
+            opacity: 0;
+            /* Animación de parpadeo continuo */
+            animation: destellar 2s ease-in-out infinite;
+        }
+
+        /* Posiciones estratégicas dentro del espacio de la tarjeta */
+        .b1 {
+            top: 15%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        .b2 {
+            top: 20%;
+            right: 15%;
+            animation-delay: 0.5s;
+        }
+
+        .b3 {
+            bottom: 25%;
+            left: 12%;
+            animation-delay: 1s;
+        }
+
+        .b4 {
+            bottom: 15%;
+            right: 18%;
+            animation-delay: 1.5s;
+        }
+
+        /* El brillo solo es visible cuando la tarjeta se abre */
+        #abrir-tarjeta:checked+.tarjeta-contenedor .brillo {
+            display: block;
+        }
+
+        /* --- SISTEMA DE CONFETI --- */
+        .contenedor-confeti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            /* Permite hacer clic a través del confeti */
+            /* display: none; /* Oculto por defecto */
+            opacity: 0;
+            /*Oculto de forma suave por defecto*/
+            transition: opacity 1.2s ease-in-out;
+            /*Hacer desvanecer el confeti*/
+        }
+
+        /* Muestra el confeti solo cuando la tarjeta está abierta */
+        #abrir-tarjeta:checked~.contenedor-confeti {
+            /*display: block;/*Esto borra el confeti de golpe*/
+            opacity: 1;
+        }
+
+        /* Estilo individual de cada partícula */
+        .confeti {
+            position: absolute;
+            top: -20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50px;
+            animation: caer 4s linear infinite;
+        }
+
+        /* Variedad de colores y posiciones iniciales */
+        .confeti:nth-child(1) {
+            left: 10%;
+            background-color: #ff4d6d;
+            animation-delay: 0s;
+            animation-duration: 3.5s;
+        }
+
+        .confeti:nth-child(2) {
+            left: 25%;
+            background-color: #ffb3c6;
+            animation-delay: 1.5s;
+            animation-duration: 4.2s;
+        }
+
+        .confeti:nth-child(3) {
+            left: 40%;
+            background-color: #ffca3a;
+            animation-delay: 0.5s;
+            animation-duration: 3.8s;
+        }
+
+        .confeti:nth-child(4) {
+            left: 55%;
+            background-color: #8ac926;
+            animation-delay: 2s;
+            animation-duration: 4.5s;
+        }
+
+        .confeti:nth-child(5) {
+            left: 70%;
+            background-color: #1982c4;
+            animation-delay: 1s;
+            animation-duration: 3.9s;
+        }
+
+        .confeti:nth-child(6) {
+            left: 85%;
+            background-color: #6a4c93;
+            animation-delay: 2.5s;
+            animation-duration: 4.1s;
+        }
+
+        .confeti:nth-child(7) {
+            left: 95%;
+            background-color: #ff758f;
+            animation-delay: 0.8s;
+            animation-duration: 3.6s;
+        }
+
+        .confeti:nth-child(8) {
+            left: 15%;
+            background-color: #ffca3a;
+            animation-delay: 2.8s;
+            animation-duration: 4s;
+        }
+
+        .confeti:nth-child(9) {
+            left: 50%;
+            background-color: #ff4d6d;
+            animation-delay: 3.2s;
+            animation-duration: 3.7s;
+        }
+
+        .confeti:nth-child(10) {
+            left: 80%;
+            background-color: #8ac926;
+            animation-delay: 1.8s;
+            animation-duration: 4.3s;
+        }
+
+        /* --- ICONOS DE PERSONALIDAD FLOTANTES --- */
+        .icono-personalidad {
+            position: fixed;
+            font-size: 2.8rem;
+            pointer-events: none;
+            z-index: 1;
+            /* Quedan detrás de la tarjeta para no estorbar */
+            animation: balanceoFlotante 4s ease-in-out infinite;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Posiciones en las 4 esquinas de la pantalla */
+        .gym-icono {
+            top: 15%;
+            left: 8%;
+            animation-delay: 0s;
+        }
+
+        .uñas-icono {
+            top: 20%;
+            right: 8%;
+            animation-delay: 1s;
+        }
+
+        /* Usamos el labial y espejo para el negocio de belleza */
+        .box-icono {
+            bottom: 15%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        .belleza-icono {
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        /* --- MARCO DEL AVATAR --- */
+        .avatar-contenedor {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 4px solid #ff758f;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-bottom: 10px;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .avatar-contenedor img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Asegura que la foto no se deforme */
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes flotar {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Animación que hace caer y girar el confeti */
+        @keyframes caer {
+            0% {
+                top: -20px;
+                transform: translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                top: 105vh;
+                transform: translateX(100px) rotate(720deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* Animación que hace crecer, encender y girar sutilmente la estrella */
+        @keyframes destellar {
+
+            0%,
+            100% {
+                transform: scale(0.6) rotate(0deg);
+                opacity: 0.2;
+            }
+
+            50% {
+                transform: scale(1.2) rotate(15deg);
+                opacity: 1;
+                text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            }
+        }
+
+        /* Animación de flotación y balanceo suave */
+        @keyframes balanceoFlotante {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        /* Opcional: Pequeño ajuste para pantallas de celular */
+        @media (max-width: 768px) {
+            .icono-personalidad {
+                font-size: 2rem;
+                /* Más pequeños en celular */
+                opacity: 0.7;
+            }
+        }

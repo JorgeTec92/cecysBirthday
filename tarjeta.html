@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños!</title>
+    <style>
+        /* Configuración del fondo de la página */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Contenedor principal de la tarjeta */
+        .tarjeta {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            text-align: center;
+            max-width: 350px;
+            border: 5px solid #ffb3c6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decoración de globos usando CSS */
+        .tarjeta::before, .tarjeta::after {
+            content: "🎈";
+            font-size: 40px;
+            position: absolute;
+            top: 10px;
+        }
+        .tarjeta::before { left: 20px; }
+        .tarjeta::after { right: 20px; }
+
+        /* Estilo del título */
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Estilo del pastel/emojis */
+        .icono {
+            font-size: 3.5rem;
+            margin: 15px 0;
+            animation: bounce 2s infinite;
+        }
+
+        /* Texto del mensaje */
+        p {
+            color: #4f5d75;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Nombre del cumpleañero */
+        .nombre {
+            color: #ff758f;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* Animación de rebote para el pastel */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta">
+        <h1>¡Feliz Cumpleaños!</h1>
+        <div class="icono">🎂</div>
+        <p>Que este día esté lleno de risas, sorpresas y momentos inolvidables.</p>
+        <p>¡Te deseo lo mejor hoy y siempre, <span class="nombre">Jorge</span>!</p>
+        <div class="icono">🎉✨</div>
+    </div>
+
+</body>
+</html>
